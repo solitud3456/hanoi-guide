@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Image from "next/image";
 import { aspectRatios, type AspectRatioKey } from "@/lib/aspect-ratios";
+import { withBasePath } from "@/lib/site-paths";
 
 /**
  * ImageWithFallback
@@ -65,7 +66,7 @@ export function ImageWithFallback({
     >
       {src && !failed && (
         <Image
-          src={src}
+          src={withBasePath(src)}
           alt={alt ?? name}
           fill
           sizes={sizes}

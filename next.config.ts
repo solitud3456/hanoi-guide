@@ -7,14 +7,19 @@ import type { NextConfig } from "next";
  */
 const isPages = process.env.DEPLOY_TARGET === "pages";
 const repo = "hanoi-guide";
+const basePath = isPages ? `/${repo}` : "";
 
 const nextConfig: NextConfig = isPages
   ? {
       output: "export",
-      basePath: `/${repo}`,
+      basePath,
+      assetPrefix: `${basePath}/`,
       trailingSlash: true,
       images: { unoptimized: true },
+      env: { NEXT_PUBLIC_BASE_PATH: basePath },
     }
-  : {};
+  : {
+      env: { NEXT_PUBLIC_BASE_PATH: "" },
+    };
 
 export default nextConfig;
