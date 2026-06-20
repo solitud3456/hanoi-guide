@@ -13,7 +13,7 @@ import { foods, restaurants, travelCategories } from "@/data";
  */
 
 const food = foods.find((f) => f.slug === "pho-bo")!;
-const restaurant = restaurants.find((r) => r.slug === "pho-gia-truyen")!;
+const restaurant = restaurants.find((r) => r.slug === "pho-gia-truyen-bat-dan")!;
 const category = travelCategories.find((c) => c.slug === "historic-sites")!;
 
 function Subsection({
