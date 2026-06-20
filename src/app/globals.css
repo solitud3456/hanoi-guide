@@ -1,0 +1,150 @@
+@import "tailwindcss";
+
+/*
+  ============================================================
+  SINGLE DESIGN TOKEN SOURCE
+  ------------------------------------------------------------
+  Every color value lives exactly once, here, in @theme.
+  Tailwind turns each --color-* into utilities (bg-*, text-*,
+  border-*, ring-*, etc.) and also exposes it as a CSS variable
+  (var(--color-void) ...). Components reference these tokens
+  and never hardcode hex. The TS mirror lives in src/lib/tokens.ts.
+  ============================================================
+*/
+@theme {
+  /* ---- Palette (Moss and Iron, rain-soaked Old Quarter) ---- */
+  --color-void: #0a0a0b;
+  --color-asphalt: #2a2d2b;
+  --color-asphalt-wet: #3a3d3b;
+  --color-moss: #61724e;
+  --color-gold-dirty: #a8842e;
+  --color-rust: #9c4a24;
+  --color-red-deep: #7a241e;
+  --color-paper: #d9c9a8;
+  --color-neon-pink: #ff4d8d;
+  --color-neon-blue: #3dd6e0;
+
+  /* ---- Semantic aliases (still tokens, no new hex) ---- */
+  --color-background: var(--color-void);
+  --color-foreground: var(--color-paper);
+
+  /* ---- Fonts (real families injected by next/font in layout) ----
+     display + mono both resolve to Bangers (comic lettering for headings,
+     labels, and buttons); body is Baloo 2 (the Vietnamese-safe comic body). */
+  --font-display: var(--font-display-src), "Arial Narrow", ui-sans-serif, sans-serif;
+  --font-body: var(--font-body-src), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-display-src), ui-sans-serif, sans-serif;
+}
+
+/* ============================================================
+   BASE
+   ============================================================ */
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    background-color: var(--color-void);
+    color: var(--color-paper);
+    font-family: var(--font-body);
+    /* Bangers ships a single weight (display + labels); never fake-bold it.
+       Baloo 2 (body) is variable, so its bold weights are real. */
+    font-synthesis-weight: none;
+  }
+
+  /* Comic display face: Bangers reads best a touch open and at its own weight. */
+  .font-display {
+    letter-spacing: 0.012em;
+    word-spacing: 0.04em;
+  }
+
+  ::selection {
+    background-color: color-mix(in srgb, var(--color-neon-pink) 35%, transparent);
+    color: var(--color-paper);
+  }
+}
+
+/* ============================================================
+   ATMOSPHERE UTILITIES
+   Subtle, toggleable. Driven by the <Atmosphere /> component.
+   All tints derive from palette tokens via color-mix.
+   ============================================================ */
+
+/* Ambient base: cold top, a warm dirty-gold streetlamp pool below,
+   faint neon bleed at the edges. Sets the stage with zero images. */
+.hg-ambient {
+  background:
+    radial-gradient(
+      120% 80% at 50% 118%,
+      color-mix(in srgb, var(--color-gold-dirty) 22%, transparent) 0%,
+      transparent 55%
+    ),
+    radial-gradient(
+      90% 70% at 88% 8%,
+      color-mix(in srgb, var(--color-neon-pink) 9%, transparent) 0%,
+      transparent 50%
+    ),
+    radial-gradient(
+      90% 70% at 8% 12%,
+      color-mix(in srgb, var(--color-neon-blue) 8%, transparent) 0%,
+      transparent 50%
+    ),
+    linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--color-asphalt) 30%, var(--color-void)) 0%,
+      var(--color-void) 60%
+    );
+}
+
+/* Grain: monochrome fractal noise, blended over the frame. */
+.hg-grain {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 160px 160px;
+  mix-blend-mode: soft-light;
+}
+
+/* Vignette: darken toward the void at the edges, weighted to the bottom. */
+.hg-vignette {
+  background:
+    radial-gradient(
+      130% 105% at 50% 36%,
+      transparent 42%,
+      color-mix(in srgb, var(--color-void) 88%, transparent) 100%
+    );
+}
+
+/* ============================================================
+   LENIS SMOOTH SCROLL
+   ============================================================ */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+/* ============================================================
+   REDUCED MOTION
+   ============================================================ */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}

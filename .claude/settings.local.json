@@ -1,0 +1,33 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm --version)",
+      "Bash(file reference/*)",
+      "Bash(npx --yes create-next-app@latest _scaffold --ts --tailwind --eslint --app --src-dir --import-alias \"@/*\" --turbopack --use-npm --no-git)",
+      "Bash(npx --yes create-next-app@latest scaffold-tmp --ts --tailwind --eslint --app --src-dir --import-alias \"@/*\" --turbopack --use-npm --no-git)",
+      "Bash(rm -rf scaffold-tmp/.git scaffold-tmp/.next)",
+      "Bash(rsync -a scaffold-tmp/ ./)",
+      "Bash(rm -rf scaffold-tmp)",
+      "Bash(npm install *)",
+      "Bash(node -e \"const p=require\\('./package.json'\\); console.log\\('deps:', JSON.stringify\\(p.dependencies,null,2\\)\\);\")",
+      "Bash(npm run *)",
+      "mcp__Claude_Preview__preview_start",
+      "Bash(curl -s http://localhost:3000)",
+      "Bash(npx --yes tsx scripts/check-data.mts)",
+      "Bash(npx tsc *)",
+      "Bash(echo \"EXIT: $?\")",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\" http://localhost:3000)",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\" http://localhost:3000/components)",
+      "Bash(node -e \"const p=require\\('./package.json'\\); console.log\\(JSON.stringify\\(p.dependencies,null,0\\)\\);\")",
+      "Bash(grep -rnE \"#[0-9a-fA-F]{3,8}\" src/components src/app)",
+      "Bash(xargs -0 perl -pi -e 's{text-gold-dirty/\\(70|75|80|85\\)}{text-gold-dirty}g; s{text-paper/55}{text-paper/65}g;')",
+      "Bash(perl -pi -e ' *)",
+      "Bash(node -e ' *)",
+      "Bash(xargs -0 perl -pi -e 's{\\\\btracking-tight\\\\b}{tracking-normal}g;')",
+      "Bash(perl -0pi -e 's/\\(    slug: \"\\([a-z-]+\\)\",\\\\n\\)/$1    image: \"\\\\/images\\\\/categories\\\\/$2.jpg\",\\\\n/g' src/data/travel-categories.ts)",
+      "Bash(xargs -0 perl -pi -e ' *)",
+      "Bash(curl -s -o /dev/null -w \"localhost:3000 -> HTTP %{http_code}\\\\n\" http://localhost:3000/)",
+      "Bash(curl -s http://localhost:3000/)"
+    ]
+  }
+}
